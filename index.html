@@ -47,8 +47,9 @@ try{if(k)localStorage.setItem("kf_k",k);else k=localStorage.getItem("kf_k")||""}
 const url=EXEC+(k?"?k="+encodeURIComponent(k):"");
 document.getElementById("go").href=url;
 if(!k)document.getElementById("err").hidden=false;
-const standalone=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
-if(standalone&&k){location.replace(url)}
+const setup=q.has("setup");
+if(setup){try{history.replaceState(null,"",location.pathname+(k?"?k="+encodeURIComponent(k):""))}catch(e){}}
+else if(k){document.getElementById("lead").textContent="開いています…";document.getElementById("how").hidden=true;location.replace(url)}
 const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua), crios=/CriOS/.test(ua);
 const steps=ios?(crios?["右上の「共有」ボタン（四角から上向きの矢印）を押す","「ホーム画面に追加」を押す","右上の「追加」を押す"]:["下の「共有」ボタン（四角から上向きの矢印）を押す","「ホーム画面に追加」を押す","右上の「追加」を押す"])
  :["右上の「︙」を押す","「ホーム画面に追加」または「アプリをインストール」を押す","「追加」を押す"];
