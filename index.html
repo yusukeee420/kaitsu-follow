@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>開通フォロー</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="開通フォロー">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#141517">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#141517;color:#eceef0;font:16px/1.6 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;text-align:center}
+img{width:168px;height:168px;border-radius:38px;box-shadow:0 12px 40px rgba(255,79,0,.35)}
+h1{font-size:30px;margin:20px 0 4px}
+p{margin:0;color:#9aa0a8}
+a.go{display:flex;align-items:center;justify-content:center;min-height:56px;margin:24px 0 0;border-radius:12px;background:#ff4f00;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.how{margin-top:24px;text-align:left;background:#1e2023;border-radius:12px;padding:16px 18px}
+.how b{color:#fff}.how ol{margin:8px 0 0;padding-left:1.3em}.how li{margin:4px 0}
+.err{margin-top:20px;color:#ff7a3d}
+</style>
+</head>
+<body>
+<main>
+ <img src="icon-180.png" alt="開通フォローのアイコン">
+ <h1>開通フォロー</h1>
+ <p id="lead">まずホーム画面に追加してください</p>
+ <a class="go" id="go" href="#">開通フォローを開く</a>
+ <div class="how" id="how">
+  <b>ホーム画面に追加する方法</b>
+  <ol id="steps"></ol>
+  <p style="margin-top:8px">追加したアイコンを押すと、すぐ開通フォローが開きます。</p>
+ </div>
+ <p class="err" id="err" hidden>招待メールのボタンから開き直してください。</p>
+</main>
+<script>
+{
+const EXEC="https://script.google.com/macros/s/AKfycbwkBDrBjU-fiI1yhqXcKJO-d21JSmCHharWyqxjzevYRLwqTQwhf7kVkofZ5XzdP1p_/exec";
+const q=new URLSearchParams(location.search);
+let k=(q.get("k")||"").replace(/[^A-Za-z0-9]/g,"");
+try{if(k)localStorage.setItem("kf_k",k);else k=localStorage.getItem("kf_k")||""}catch(e){}
+const url=EXEC+(k?"?k="+encodeURIComponent(k):"");
+document.getElementById("go").href=url;
+if(!k)document.getElementById("err").hidden=false;
+const standalone=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+if(standalone&&k){location.replace(url)}
+const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua), crios=/CriOS/.test(ua);
+const steps=ios?(crios?["右上の「共有」ボタン（四角から上向きの矢印）を押す","「ホーム画面に追加」を押す","右上の「追加」を押す"]:["下の「共有」ボタン（四角から上向きの矢印）を押す","「ホーム画面に追加」を押す","右上の「追加」を押す"])
+ :["右上の「︙」を押す","「ホーム画面に追加」または「アプリをインストール」を押す","「追加」を押す"];
+document.getElementById("steps").innerHTML=steps.map(s=>"<li>"+s+"</li>").join("");
+}
+</script>
+</body>
+</html>
